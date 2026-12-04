@@ -1,170 +1,52 @@
-# 📚 API de Livros com Flask
+# Python + Flask — API REST de livros
 
-Uma API REST simples desenvolvida com Flask para gerenciamento de livros.
-Permite realizar operações de CRUD (Create, Read, Update, Delete).
+**Área:** desenvolvimento backend e APIs REST.  
+**Ferramentas:** Python, Flask, JSON e HTTP; as requisições podem ser exploradas com Postman.
 
----
+## Problema e entrega
 
-## 🚀 Funcionalidades
+Como cadastrar e consultar livros por uma interface HTTP? Este exercício implementa **5 operações**: listar, consultar por ID, criar, atualizar e excluir livros. As respostas usam JSON.
 
-* 📖 Listar todos os livros
-* 🔍 Buscar livro por ID
-* ➕ Adicionar novo livro
-* ✏️ Atualizar livro existente
-* ❌ Remover livro
+A entrega é uma API pequena para estudar rotas, métodos HTTP e manipulação de dados recebidos em uma requisição. A lista fica em memória; não há banco de dados, autenticação ou persistência entre reinicializações.
 
----
-
-## 🛠️ Tecnologias utilizadas
-
-* Python
-* Flask
-* JSON
-
----
-
-## 📦 Estrutura do projeto
-
-```
-projeto/
- ├── app.py
- └── README.md
-```
-
----
-
-## ▶️ Como executar o projeto
-
-### 1. Clone o repositório
+## Executar
 
 ```bash
-git clone https://github.com/seu-usuario/seu-repositorio.git
-cd seu-repositorio
+git clone https://github.com/thiaguinbn/python-flask-api-rest-livros.git
+cd python-flask-api-rest-livros
+python -m pip install flask
+python api.py
 ```
 
-### 2. Instale as dependências
+Requer Python 3 e Flask. O arquivo de entrada é **`api.py`**. O código inicia o servidor de desenvolvimento em `http://localhost:5000` com debug ativado.
+
+## Operações disponíveis
+
+| Método | Rota | Comportamento atual |
+| --- | --- | --- |
+| GET | `/livros` | Retorna a lista de livros. |
+| GET | `/livros/<id>` | Retorna o livro com o ID informado. |
+| POST | `/livros` | Adiciona o JSON recebido à lista e retorna a lista. |
+| PUT | `/livros/<id>` | Atualiza os campos recebidos e retorna o livro. |
+| DELETE | `/livros/<id>` | Remove o livro encontrado e retorna a lista atual. |
+
+Exemplo de criação, com o servidor rodando:
 
 ```bash
-pip install flask
+curl -X POST http://localhost:5000/livros -H "Content-Type: application/json" -d '{"id":4,"titulo":"Livro de exemplo","autor":"Autor de exemplo"}'
 ```
 
-### 3. Execute a aplicação
+No Postman, use o método e a rota da tabela; para POST e PUT, envie o corpo como JSON.
 
-```bash
-python app.py
-```
+## Limites do exercício
 
-O servidor será iniciado em:
+- A lista é reiniciada quando o processo para.
+- O código não valida o corpo JSON, não impede IDs duplicados e não possui autorização.
+- As consultas e atualizações de IDs inexistentes ainda precisam de tratamento explícito de erro.
+- A execução é local, pelo servidor de desenvolvimento do Flask.
 
-```
-http://localhost:5000
-```
+## Próximos passos
 
----
+Validação de entrada, respostas de erro, persistência e testes de API. A implementação atual pode ser conferida em [api.py](api.py).
 
-## 📌 Endpoints da API
-
-### 🔹 Listar todos os livros
-
-```
-GET /livros
-```
-
-📥 Resposta:
-
-```json
-[
-  {
-    "id": 1,
-    "titulo": "o senhor dos aneis",
-    "autor": "j.r.r tolkien"
-  }
-]
-```
-
----
-
-### 🔹 Buscar livro por ID
-
-```
-GET /livros/{id}
-```
-
----
-
-### 🔹 Adicionar novo livro
-
-```
-POST /livros
-```
-
-📤 Exemplo de requisição:
-
-```json
-{
-  "id": 4,
-  "titulo": "novo livro",
-  "autor": "autor exemplo"
-}
-```
-
----
-
-### 🔹 Atualizar livro
-
-```
-PUT /livros/{id}
-```
-
-📤 Exemplo:
-
-```json
-{
-  "titulo": "titulo atualizado"
-}
-```
-
----
-
-### 🔹 Deletar livro
-
-```
-DELETE /livros/{id}
-```
-
----
-
-## 🧪 Como testar a API
-
-Você pode utilizar ferramentas como:
-
-* Postman
-* Insomnia
-
-Ou o próprio navegador para requisições GET.
-
----
-
-## ⚠️ Observações
-
-* Os dados são armazenados em memória
-* Ao reiniciar o servidor, os dados são perdidos
-* Não há banco de dados integrado
-* Não possui autenticação
-
----
-
-## 📈 Melhorias futuras
-
-* Integração com banco de dados (SQLite, PostgreSQL)
-* Validação de dados
-* Tratamento de erros mais robusto
-* Autenticação (JWT)
-* Deploy em nuvem
-
----
-
-## 👨‍💻 Autor
-
-Thiago Barbosa Nepomuceno
-
+Thiago Barbosa Nepomuceno.
